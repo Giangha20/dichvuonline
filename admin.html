@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script>
+if (
+  localStorage.getItem("isLogin") !== "true" ||
+  localStorage.getItem("role") !== "admin"
+) {
+  location.replace("login.html");
+}
+</script>
+
+<script>
+firebase.auth().onAuthStateChanged(user => {
+  if (!user) return location.replace("login.html");
+
+  firebase.firestore()
+    .collection("users")
+    .doc(user.uid)
+    .get()
+    .then(doc => {
+      if (!doc.exists || doc.data().role !== "admin") {
+        location.replace("home.html");
+      }
+    });
+});
+
+
+  firebase.firestore()
+    .collection("users")
+    .doc(user.uid)
+    .get()
+    .then(doc => {
+      if (!doc.exists || doc.data().role !== "admin") {
+        location.href = "home.html";
+      }
+    });
+</script>
+
+<div class="home">
+  <h2>📋 Quản lý đơn thuê</h2>
+  <div id="orderList"></div>
+  <button onclick="logout()">Đăng xuất</button>
+</div>
+<script src="firebase.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

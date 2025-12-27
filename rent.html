@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thuê dịch vụ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+<script>
+if (localStorage.getItem("isLogin") !== "true") {
+  location.replace("login.html");
+}
+</script>
+
+<script>
+firebase.auth().onAuthStateChanged(user => {
+  if (user === null) {
+    // chờ firebase init xong
+    setTimeout(() => {
+      if (!firebase.auth().currentUser) {
+        location.replace("login.html");
+      }
+    }, 300);
+  }
+});
+
+</script>
+
+<div class="rent">
+  <h2>Gửi đơn thuê</h2>
+
+  <form onsubmit="submitRent(event)">
+    <!-- DỊCH VỤ -->
+    <select id="service" onchange="updatePackage()">
+      <option>CapCut Pro</option>
+      <option>ChatGPT</option>
+    </select>
+
+    <!-- GÓI -->
+    <select id="package"></select>
+
+    <input id="contact" placeholder="Facebook / Zalo" required>
+
+    <button type="submit">Gửi đơn</button>
+  </form>
+
+  <button onclick="location.href='home.html'">⬅ Quay lại</button>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function updatePackage() {
+  const service = document.getElementById("service").value;
+  const pkg = document.getElementById("package");
+  pkg.innerHTML = "";
+
+  if (service === "ChatGPT") {
+    pkg.innerHTML = `
+      <option>ChatGPT Plus – 50.000đ / tháng</option>
+      <option>ChatGPT Go – 20.000đ / năm</option>
+    `;
+  } else {
+    pkg.innerHTML = `
+      <option>1–7 ngày – 20.000đ</option>
+      <option>28 ngày – 50.000đ</option>
+    `;
+  }
+}
+
+// ✅ TỰ ĐỘNG NHẬN DỊCH VỤ TỪ HOME
+const savedService = localStorage.getItem("rent_service");
+if (savedService) {
+  document.getElementById("service").value = savedService;
+  localStorage.removeItem("rent_service");
+}
+updatePackage();
+</script>
+
+</body>
+</html>

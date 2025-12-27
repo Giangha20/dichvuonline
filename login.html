@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+<div class="box">
+  <h2>Đăng nhập</h2>
+
+  <div class="input-group">
+    <input id="loginUser" placeholder="Email">
+  </div>
+
+  <div class="input-group">
+    <input id="loginPass" type="password" placeholder="Mật khẩu">
+    <span class="toggle-pass" onclick="togglePassword('loginPass', this)">👁</span>
+  </div>
+
+  <button onclick="login()">Đăng nhập</button>
+
+  <p>Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+  <p class="link" onclick="resetPassword()">Quên mật khẩu?</p>
+
+  <p id="loginError" class="error"></p>
+</div>
+
+<script src="firebase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
